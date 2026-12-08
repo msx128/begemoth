@@ -183,4 +183,21 @@ impl Store {
         self.map.remove(key);
         Ok(())
     }
+
+    pub fn list(&self) -> String {
+        let mut res = String::new();
+        res.push_str("list of keys:\n");
+        let mut l: Vec<_> = self
+            .map
+            .keys()
+            .map(|k| str::from_utf8(k).unwrap_or("hex"))
+            .collect();
+        l.sort();
+        for key in l {
+            res.push_str("  ");
+            res.push_str(key);
+            res.push('\n');
+        }
+        res
+    }
 }
